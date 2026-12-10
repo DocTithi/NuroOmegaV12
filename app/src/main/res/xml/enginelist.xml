@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<enginelist>
+    <engine
+        name="Nuro Omega v12 (Original)"
+        filename="libnuro_omega_v12.so"
+        target="arm64-v8a" />
+    <engine
+        name="Nuro Omega v12 (Original)"
+        filename="libnuro_omega_v12.so"
+        target="armeabi-v7a" />
+</enginelist>

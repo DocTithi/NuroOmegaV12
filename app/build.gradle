@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sabrinatithi.nuroomega'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.sabrinatithi.nuroomega.v12"
+        minSdk 24
+        targetSdk 34
+        versionCode 12
+        versionName "12.0-Omega"
+
+        externalNativeBuild {
+            cmake {
+                cppFlags "-O3 -std=c++17 -pthread -DNDEBUG"
+                abiFilters "arm64-v8a", "armeabi-v7a"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}

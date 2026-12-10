@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="Nuro Omega v12 (Chess for Android)"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Open Exchange (OEX) Engine Provider for Chess for Android (by Aart Bik) -->
+        <provider
+            android:name=".EngineProvider"
+            android:authorities="com.sabrinatithi.nuroomega.v12.EngineProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="intent.chess.provider.ENGINE" />
+            </intent-filter>
+            <meta-data
+                android:name="chess.provider.engine.enginelist"
+                android:resource="@xml/enginelist" />
+        </provider>
+
+    </application>
+</manifest>
